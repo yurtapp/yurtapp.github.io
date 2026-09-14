@@ -29,8 +29,14 @@
     background: linear-gradient(90deg, $dark-cornflower-blue, $flickr-blue);
   }
 
-  &--purple::after {
-    background: linear-gradient(90deg, $dark-purple, $flickr-blue);
+  &--purple {
+    &::after {
+      background: linear-gradient(90deg, $dark-purple, $flickr-blue);
+    }
+
+    .landing-hero__chip {
+      border-bottom: 2px solid $dark-purple;
+    }
   }
 }
 
@@ -60,6 +66,11 @@
   font-size: clamp($text-base, 2.2vw, $text-xl);
   line-height: 1.6;
   color: $color-text-body;
+}
+
+.landing-hero__chip {
+  padding: 1px 3px;
+  // border-radius: 2px;
 }
 
 .landing-hero__actions {
