@@ -63,7 +63,8 @@ yarn format       # prettier over src/**/*.{js,scss,html}
 Node 22 (`.nvmrc`). Yarn 1.x — use `yarn`, not `npm`. There is no test suite.
 
 Deployment is GitHub Pages serving `docs/` off the default branch, so a build
-must be committed for a change to go live. Commit `docs/` and `src/` together.
+will eventually need to be committed to go live. However, never run the build
+programmatically - it will be manually run before publishing.
 
 The Plausible snippet is only rendered when `isProd` is true, so
 `window.plausible` is undefined under `yarn dev` — analytics code must no-op
