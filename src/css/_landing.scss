@@ -1,7 +1,49 @@
+@use 'sass:math';
 @use 'variables' as *;
 
 // ─── Feature landing page hero ────────────────────────────────────────────────
 // Shared header used by /expense-tracking, /recurring-bills, /home-inventory.
+
+// Height of the bottom artwork band on the photo-backed variant: the image's
+// natural 16:9 height at full width, capped so tablets don't get a giant hero.
+$photo-band-height: min(56.25vw, 340px);
+
+// Widest the copy column gets on the photo-backed variant.
+$photo-copy-max: 560px;
+
+// From $bp-lg up the artwork takes the right $photo-desktop-width of the hero.
+// Its left quarter is only background texture, so losing it costs nothing and
+// gives the copy a cleaner field to sit on. Sizing it by width keeps the full
+// 16:9 frame instead of cropping the top and bottom off it, but two things have
+// to line up for that to hold. The site header is fixed and overlays the top
+// $header-height of the hero, so the artwork is seated below it rather than at
+// the hero's top edge — otherwise it is her face that disappears under the nav.
+// And the frame is capped at the height that leaves it, so past ~1300px wide it
+// stops growing instead of spilling past the hero's bottom edge.
+$photo-aspect: math.div(1456, 816); // the artwork's own dimensions
+$photo-hero-height: 660px;
+$photo-desktop-width: 75vw;
+$photo-frame-width: ($photo-hero-height - $header-height) * $photo-aspect;
+$photo-image-width: min(#{$photo-desktop-width}, #{$photo-frame-width});
+
+// Where the legibility scrim stops being opaque. Percentage stops can't express
+// this: it has to clear the copy column, whose right edge moves with the
+// centered container, and it has to cover the artwork's own left edge, which
+// moves the other way — left exposed, that edge reads as a hard seam against
+// the hero's background. Whichever sits further right wins, and the scrim is
+// tinted $cream rather than white so the covered part is indistinguishable
+// from the hero behind it.
+$photo-copy-edge: calc(
+  max((100vw - #{$container-max-width}) / 2, 0px) + #{$container-padding} + #{$photo-copy-max}
+);
+$photo-image-left: calc(100vw - #{$photo-image-width});
+$photo-scrim-edge: calc(max(#{$photo-copy-edge}, #{$photo-image-left}));
+$photo-scrim-fade: 240px;
+
+// Below ~1100px the copy is taller than a $photo-desktop-width frame needs, so
+// the artwork stops short of the hero's bottom edge. Feathering that edge into
+// $cream hides the difference: flush or not, it reads the same.
+$photo-hem: 64px;
 
 .landing-hero {
   position: relative;
@@ -38,6 +80,78 @@
       border-bottom: 2px solid $dark-purple;
     }
   }
+
+  // Photo-backed variant — currently only /recurring-bills.
+  // The artwork is 16:9 with its subject on the right, which pulls the layout
+  // two different ways:
+  // - From $bp-lg up the artwork takes the right $photo-desktop-width of the
+  //   hero and the copy shifts into the open left half, behind a gradient
+  //   scrim that fades out before it reaches her. Sizing it by width rather
+  //   than `cover` keeps the full 16:9 frame intact instead of cropping the
+  //   top and bottom off it. Narrower than $bp-lg the copy would outrun the
+  //   scrim and land on her shirt.
+  // - Below $bp-lg a cover crop would show an unreadable sliver, so the
+  //   artwork runs along the bottom as a band and the copy stays centered
+  //   above it. `padding-bottom` tracks the band's height so the two never
+  //   overlap; the cap keeps the band from eating a tablet-sized screen.
+  &--photo {
+    padding-bottom: calc(#{$photo-band-height} + 2rem);
+    background-color: $cream;
+    background-image: url('/images/woman-receiving-bill-reminder.png');
+    background-repeat: no-repeat;
+    background-position: center bottom;
+    background-size: auto $photo-band-height;
+
+    @media (min-width: $bp-lg) {
+      display: flex;
+      align-items: center;
+
+      // Height follows the artwork, so the two always end flush on the accent
+      // line — and lands on $photo-hero-height once the frame hits its cap.
+      min-height: calc(#{$header-height} + #{$photo-image-width} / #{$photo-aspect});
+      padding-bottom: 4rem;
+      text-align: left;
+      background-position: right $header-height;
+      background-size: $photo-image-width auto;
+
+      // Legibility scrim — fades out before it reaches the subject
+      &::before {
+        position: absolute;
+        inset: 0;
+        pointer-events: none;
+        content: '';
+        background:
+          linear-gradient(
+            90deg,
+            $cream 0%,
+            $cream $photo-scrim-edge,
+            rgb(245 242 233 / 0%) calc(#{$photo-scrim-edge} + #{$photo-scrim-fade})
+          ),
+          linear-gradient(0deg, $cream 0, rgb(245 242 233 / 0%) $photo-hem);
+      }
+
+      .landing-hero__inner {
+        position: relative;
+        z-index: 1;
+        width: 100%;
+        max-width: $container-max-width;
+      }
+
+      .landing-hero__eyebrow,
+      .landing-hero__actions {
+        justify-content: flex-start;
+      }
+
+      .landing-hero__title {
+        max-width: $photo-copy-max;
+      }
+
+      .landing-hero__sub {
+        max-width: 520px;
+        margin-left: 0;
+      }
+    }
+  }
 }
 
 .landing-hero__inner {
@@ -70,6 +184,7 @@
 
 .landing-hero__chip {
   padding: 1px 3px;
+
   // border-radius: 2px;
 }
 
