@@ -105,6 +105,34 @@ var config = {
     }),
     new HtmlWebpackPlugin({
       hash: true,
+      filename: 'terms/index.html',
+      template: './src/terms.html',
+      chunks: ['main'],
+      templateParameters: { isProd: isProd }
+    }),
+    new HtmlWebpackPlugin({
+      hash: true,
+      filename: 'privacy/index.html',
+      template: './src/privacy.html',
+      chunks: ['main'],
+      templateParameters: { isProd: isProd }
+    }),
+    new HtmlWebpackPlugin({
+      hash: true,
+      filename: 'billing-policy/index.html',
+      template: './src/billing-policy.html',
+      chunks: ['main'],
+      templateParameters: { isProd: isProd }
+    }),
+    new HtmlWebpackPlugin({
+      hash: true,
+      filename: 'connector/index.html',
+      template: './src/connector.html',
+      chunks: ['main'],
+      templateParameters: { isProd: isProd }
+    }),
+    new HtmlWebpackPlugin({
+      hash: true,
       filename: '404.html',
       template: './src/404.html',
       chunks: ['main'],

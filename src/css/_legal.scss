@@ -1,0 +1,143 @@
+@use 'variables' as *;
+
+// Long-form legal and documentation pages (terms, privacy, billing policy,
+// connector docs). Readable line length, clear section hierarchy, and
+// linkable section headings.
+
+.legal {
+  // Clear the fixed site header (main nav + subnav), like the landing heroes
+  padding: calc(#{$header-height} + 3rem) 0 $section-padding-y;
+  background: $white;
+}
+
+.legal__inner {
+  max-width: 760px;
+  padding: 0 $container-padding;
+  margin: 0 auto;
+  font-size: $text-base;
+  line-height: 1.7;
+  color: $color-text-body;
+}
+
+.legal__title {
+  margin-bottom: 0.5rem;
+  font-size: $text-4xl;
+  font-weight: 800;
+  line-height: 1.2;
+  color: $color-text-dark;
+  letter-spacing: -0.02em;
+}
+
+.legal__updated {
+  margin-bottom: 2rem;
+  font-size: $text-sm;
+  color: $color-text-muted;
+}
+
+.legal__summary {
+  padding: 1.25rem 1.5rem;
+  margin-bottom: 2.5rem;
+  background: $alice-blue;
+  border-radius: 10px;
+}
+
+// More specific than `.legal__inner p` below, which would otherwise add a
+// bottom margin inside the box
+.legal__inner .legal__summary p {
+  margin-bottom: 0;
+
+  & + p {
+    margin-top: 0.5rem;
+  }
+}
+
+.legal__toc {
+  padding-left: 1.25rem;
+  margin-bottom: 2.5rem;
+  list-style: decimal;
+
+  li {
+    margin-bottom: 0.25rem;
+  }
+}
+
+.legal__inner h2 {
+  // Keep anchored headings clear of the fixed header
+  scroll-margin-top: calc(#{$header-height} + 1rem);
+  margin: 2.5rem 0 0.75rem;
+  font-size: $text-2xl;
+  font-weight: 700;
+  line-height: 1.3;
+  color: $color-text-dark;
+}
+
+.legal__inner h3 {
+  scroll-margin-top: calc(#{$header-height} + 1rem);
+  margin: 1.5rem 0 0.5rem;
+  font-size: $text-lg;
+  font-weight: 700;
+  color: $color-text-dark;
+}
+
+.legal__inner p {
+  margin-bottom: 1rem;
+}
+
+.legal__inner ul {
+  padding-left: 1.25rem;
+  margin-bottom: 1rem;
+  list-style: disc;
+
+  li {
+    margin-bottom: 0.35rem;
+  }
+}
+
+.legal__inner a {
+  color: $flickr-blue;
+  text-decoration: underline;
+}
+
+.legal__inner strong {
+  color: $color-text-dark;
+}
+
+.legal__table {
+  width: 100%;
+  margin-bottom: 1.5rem;
+  font-size: $text-sm;
+  border-collapse: collapse;
+
+  th,
+  td {
+    padding: 0.6rem 0.75rem;
+    text-align: left;
+    vertical-align: top;
+    border-bottom: 1px solid $beau-blue;
+  }
+
+  th {
+    font-weight: 700;
+    color: $color-text-dark;
+    background: $cultured;
+  }
+}
+
+// Wide tables scroll sideways on phones instead of widening the page
+.legal__table-wrap {
+  margin-bottom: 1.5rem;
+  overflow-x: auto;
+
+  .legal__table {
+    min-width: 560px;
+    margin-bottom: 0;
+  }
+}
+
+// Draft placeholders (LLC name, address, dates) that must be filled in
+// before publishing. Deliberately loud so none slip through.
+.legal__placeholder {
+  padding: 0 0.25em;
+  background: $canary-yellow;
+  border-radius: 3px;
+}

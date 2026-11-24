@@ -64,6 +64,21 @@ the JSON-LD `featureList` together. Pricing-card feature lists in
 `src/pricing.html` are a separate, plan-scoped list and only change when a
 feature is actually gated by plan.
 
+## Legal pages
+
+`src/terms.html`, `src/privacy.html`, `src/billing-policy.html` and
+`src/connector.html` (the Yurt Connector docs + connector privacy, linked from
+the app's OAuth consent page and required for AI connector directories) are
+long-form pages styled by `src/css/_legal.scss`. They are linked from the
+**Legal** footer column, which must stay identical on every page.
+
+They are **drafts**: every `<span class="legal__placeholder">` (LLC name,
+mailing address, support email, effective date, backup retention) must be
+filled in and the pages reviewed by a lawyer before publishing. The privacy
+policy's service-provider table and the connector's tool list describe the
+Rails app's actual behaviour - update them when the app adds a service
+(e.g. a new email or analytics provider) or connector tools.
+
 ## Commands
 
 ```bash
