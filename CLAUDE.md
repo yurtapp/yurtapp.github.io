@@ -13,15 +13,30 @@ that is not part of this build.
 | `src/*.html` | Page templates (html-webpack-plugin, EJS interpolation) |
 | `src/css/` | SCSS — `main.scss` and `pricing.scss` are the two roots, partials are `_*.scss` |
 | `src/js/` | `main.js` and `pricing.js` entry points, plus `attribution.js` / `cta-events.js` |
+| `src/fonts/` | Self-hosted Golos Text (`.woff2` + `OFL.txt`), emitted by webpack as hashed assets |
 | `src/images/`, `robots.txt`, `sitemap.xml` | Copied to the output verbatim |
 | `docs/` | **Build output — never edit.** `yarn build` deletes everything here except `CNAME`. |
 
 Two webpack entries: `pricing.html` gets its own `pricing` chunk; every other
-page (`index`, `404`, and the three feature pages) uses `main`. Anything that
-must run on all pages has to be wired into **both** entry points.
+page (`index`, `404`, the three feature pages and the four legal pages) uses
+`main`. Anything that must run on all pages has to be wired into **both** entry
+points.
 
-Feature pages are emitted into directories for clean URLs — `src/expense-tracking.html`
-builds to `docs/expense-tracking/index.html`.
+Feature and legal pages are emitted into directories for clean URLs —
+`src/expense-tracking.html` builds to `docs/expense-tracking/index.html`. Each
+new page needs its own `HtmlWebpackPlugin` entry in `webpack.config.js` and a
+`sitemap.xml` entry (`404` is deliberately not in the sitemap).
+
+## Fonts
+
+The site uses a single typeface, Golos Text (`$font-family` in
+`src/css/_variables.scss`). It is **self-hosted**, not loaded from Google
+Fonts, so visitors' IP addresses aren't sent to Google — the privacy policy
+relies on this, so don't add a Google Fonts `<link>` back. `src/css/_font-faces.scss`
+declares the variable font (weights 400–900) as latin and latin-ext subsets
+from `src/fonts/golos-text/`; it must be `@use`d by both `main.scss` and
+`pricing.scss`. The files are the same ones the Rails app ships in
+`app/frontend/fonts/golos-text`.
 
 ## Features
 
@@ -41,7 +56,7 @@ dropdown, the footer tagline, and `sitemap.xml`. It *is* named in the homepage
 metadata (`description`, `og:`/`twitter:` descriptions, and the
 `SoftwareApplication` `featureList` in the JSON-LD block). Promoting it later
 means adding `src/tasks.html`, a webpack entry, the nav dropdown link on **all
-six** pages, and a `sitemap.xml` entry.
+ten** pages, and a `sitemap.xml` entry.
 
 The homepage metadata is the one place that enumerates every feature — when a
 feature ships or changes name, update `src/index.html`'s meta descriptions and
@@ -75,7 +90,7 @@ The snippet loads Plausible through the Rails app's **first-party proxy**, not
 `plausible.init({ endpoint: 'https://app.yurthome.co/pa/e' })`. Absolute URLs,
 because this site is a different host from the proxy. Ad blockers match on the
 `plausible.io` domain, so hitting it directly loses the tracker and every event.
-The snippet is duplicated across all six `src/*.html` files — change them
+The snippet is duplicated across all ten `src/*.html` files — change them
 together.
 
 ## Attribution

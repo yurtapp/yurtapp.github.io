@@ -50,6 +50,14 @@ var config = {
         ],
       },
       {
+        // Self-hosted fonts referenced from src/css/_font-faces.scss
+        test: /\.(woff|woff2)$/,
+        type: 'asset/resource',
+        generator: {
+          filename: 'fonts/[name]-[contenthash][ext]'
+        }
+      },
+      {
         test: /\.(js|jsx)$/,
         exclude: /node_modules/,
         use: [
