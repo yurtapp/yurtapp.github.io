@@ -186,14 +186,20 @@
 
         <h2 id="ai">4. AI features</h2>
         <p>
-          Receipt scanning uses an AI model provided by Anthropic, PBC. Information is sent to
-          Anthropic only when you scan a receipt, and only what's needed to read it:
+          Receipt scanning and item photo scanning use an AI model provided by Anthropic, PBC.
+          Information is sent to Anthropic only when you scan a receipt or an item photo, and only
+          what's needed to read it:
         </p>
         <ul>
-          <li>the image of the receipt you upload; and</li>
-          <li>your property's name, currency and list of expense categories, so the result can be
+          <li>the image you upload (a receipt, or a photo of an item or its label);</li>
+          <li>your property's name and currency; and</li>
+          <li>for receipts, your property's list of expense categories, so the result can be
             matched to them.</li>
         </ul>
+        <p>
+          Scanned images are used only to fill in the form. We don't store them unless you add
+          them to an item yourself.
+        </p>
         <p>
           We use Anthropic's commercial API, under terms that prohibit Anthropic from using this
           data to train its models. Anthropic may retain inputs and outputs for a limited period to
@@ -258,7 +264,7 @@
               <tr>
                 <td>Anthropic</td>
                 <td>AI features</td>
-                <td>Receipt images you scan, and basic property details (see <a href="#ai">AI features</a>)</td>
+                <td>Receipt and item images you scan, and basic property details (see <a href="#ai">AI features</a>)</td>
               </tr>
               <tr>
                 <td>Google</td>
