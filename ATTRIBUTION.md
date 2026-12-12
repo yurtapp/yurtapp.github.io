@@ -141,7 +141,7 @@ Three things to know before querying it:
 - **`referrer` and `landing_page` usually describe the marketing site, not the
   app.** When the cookie is present it carries its own values, and the Rails
   side only fills in its own as a fallback — so `landing_page` is typically `/`
-  or `/pricing.html`, not `/users/sign_up`.
+  or `/pricing`, not `/users/sign_up`.
 - **`first_seen_at` is when the *app* first saw the visitor** — the moment they
   hit `/login` or `/signup` — not when they first hit the marketing site. The
   cookie's own `ts` is dropped on the way in, so the true first-touch timestamp
@@ -272,7 +272,7 @@ any plan.
    An empty `pa.js` means `PLAUSIBLE_ANALYTICS_KEY` is unset or unreachable.
 3. Application → Cookies: `yh_attr_first` and `yh_attr_last` exist on
    `.yurthome.co` and contain `utm_source: "test"`.
-4. Navigate to `/pricing.html` — confirm the internal hop did **not** overwrite them.
+4. Navigate to `/pricing` — confirm the internal hop did **not** overwrite them.
 5. Inspect a signup CTA's `href`: carries the params. Inspect a login link:
    carries nothing.
 6. Create an account.

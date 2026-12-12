@@ -30,7 +30,10 @@ page (`index`, `404`, the three feature pages and the four legal pages) uses
 points.
 
 Feature and legal pages are emitted into directories for clean URLs —
-`src/expense-tracking.html` builds to `docs/expense-tracking/index.html`. Each
+`src/expense-tracking.html` builds to `docs/expense-tracking/index.html`. The
+pricing page works the same way (`/pricing`), and is also emitted as
+`docs/pricing.html` so links to its old URL keep working; always link to
+`/pricing`. Each
 new page needs its own `HtmlWebpackPlugin` entry in `webpack.config.js` and a
 `sitemap.xml` entry (`404` is deliberately not in the sitemap).
 

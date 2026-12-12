@@ -77,6 +77,15 @@ var config = {
     }),
     new HtmlWebpackPlugin({
       hash: true,
+      filename: 'pricing/index.html',
+      template: './src/pricing.html',
+      chunks: ['pricing'],
+      templateParameters: { isProd: isProd }
+    }),
+    // The pricing page's old URL. GitHub Pages can't redirect, so serve the same
+    // page here to keep old links working. Its canonical URL is `/pricing`.
+    new HtmlWebpackPlugin({
+      hash: true,
       filename: 'pricing.html',
       template: './src/pricing.html',
       chunks: ['pricing'],
