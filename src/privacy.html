@@ -125,7 +125,7 @@
 
         <h2 id="who">1. Who we are</h2>
         <p>
-          Yurt is operated by <span class="legal__placeholder">[Yurt LLC]</span>, a Georgia limited liability company ("Yurt", "we", "us").
+          Yurt is operated by Yurt Home Management LLC, a Georgia limited liability company ("Yurt", "we", "us").
           This policy explains how we handle personal information when you use the Yurt app at
           app.yurthome.co, this website, our emails, and Yurt connectors for AI assistants
           (together, the "Service").
@@ -139,7 +139,9 @@
             Google account identifier from Google.</li>
           <li><strong>Your home records:</strong> everything you add to a property — its name,
             recurring bills and payments, expenses, items and their warranties, serial numbers and
-            vendors, photos, receipts, notes and tasks — plus an optional profile photo.</li>
+            vendors, photos, receipts, notes, tasks, recurring reminders, and documents you upload
+            (such as manuals, warranties and insurance policies) — plus an optional profile
+            photo.</li>
           <li><strong>Invitations:</strong> if you invite someone to a property, we store their email
             address and send them an invitation email.</li>
           <li><strong>Messages to us:</strong> support requests and product feedback you send from
@@ -209,7 +211,17 @@
         <h2 id="connectors">5. Connectors and AI assistants</h2>
         <p>
           If you connect Yurt to an AI assistant such as Claude, the assistant can read and change
-          your Yurt data when you ask it to. Yurt receives only the specific requests the assistant
+          your Yurt data when you ask it to. That covers the recurring bills and payments, items,
+          expenses, tasks, recurring reminders and documents on any property you belong to.
+        </p>
+        <p>
+          For documents, the assistant can list, rename and delete them, and link them to an item.
+          It receives each document's name, upload date, linked item and file details (filename, type
+          and size), but <strong>never the file itself or its contents</strong>, and it can't upload
+          files.
+        </p>
+        <p>
+          Yurt receives only the specific requests the assistant
           makes (for example, "list this month's unpaid bills") — never your conversation. What
           Yurt returns to the assistant is then handled under that assistant provider's privacy
           policy. See <a href="/connector#privacy">Yurt Connector</a> for details, including how to
@@ -249,7 +261,7 @@
               <tr>
                 <td>DigitalOcean</td>
                 <td>Stores uploaded files</td>
-                <td>Photos, receipts and profile photos</td>
+                <td>Photos, receipts, documents and profile photos</td>
               </tr>
               <tr>
                 <td>Stripe</td>
@@ -375,7 +387,7 @@
 
         <h2 id="contact">15. Contact</h2>
         <p>
-          <span class="legal__placeholder">[Yurt LLC]</span><br />
+          Yurt Home Management LLC<br />
           <span class="legal__placeholder">[mailing address]</span><br />
           <span class="legal__placeholder">[support email]</span>
         </p>
@@ -427,7 +439,7 @@
 
         <div class="footer__bottom">
           <p class="footer__copy">
-            &copy; <%= new Date().getFullYear() %> Yurt. All rights reserved.
+            &copy; <%= new Date().getFullYear() %> Yurt Home Management LLC. All rights reserved.
           </p>
         </div>
       </div>
