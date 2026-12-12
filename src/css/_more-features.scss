@@ -1,8 +1,9 @@
 @use 'variables' as *;
 
 // ─── Secondary features ───────────────────────────────────────────────────────
-// Three small, static boxes between the last feature band and the CTA banner.
-// Borders reuse the same three accents as the .feature__image bands above; the
+// Four small, static boxes between the last feature band and the CTA banner.
+// Borders reuse the same three accents as the .feature__image bands above, and
+// features that are still "Coming Soon" keep the neutral default border; the
 // icons stay a single $color-primary so this reads as a quieter tier.
 
 .more-features__inner {
@@ -16,8 +17,8 @@
   grid-template-columns: 1fr;
   gap: 1.5rem;
 
-  @media (min-width: $bp-lg) {
-    grid-template-columns: 1fr 1fr 1fr;
+  @media (min-width: $bp-md) {
+    grid-template-columns: 1fr 1fr;
   }
 }
 
