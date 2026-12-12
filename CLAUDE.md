@@ -6,6 +6,13 @@ Plain HTML + SCSS + vanilla JS, bundled by webpack, served by GitHub Pages.
 The product application lives at `app.yurthome.co` in a **separate Rails repo**
 that is not part of this build.
 
+## Business name
+
+The legal entity is **Yurt Home Management LLC** (a Georgia LLC). Use the full
+name only where the legal entity is meant: the legal pages, the footer copyright
+line on every page, and `legalName` in the homepage JSON-LD. Everywhere else,
+including all marketing copy, the name is just **Yurt**.
+
 ## Layout
 
 | Path | Role |
@@ -46,8 +53,9 @@ from `src/fonts/golos-text/`; it must be `@use`d by both `main.scss` and
 | Home inventory | `/home-inventory` | Full feature section |
 | Recurring bills | `/recurring-bills` | Full feature section |
 | Tasks and automated reminders | — | "Also Included" card |
-| Document storage | — | "Also Included" card, `Coming Soon` badge |
+| Document storage (Plus plan only) | — | "Also Included" card |
 | Collaborators | — | "Also Included" card |
+| Vehicle history | — | "Also Included" card, `Coming Soon` badge (keep out of the metadata until it ships) |
 
 Tasks (one-off and recurring tasks/reminders) shipped in the app but has no
 landing page of its own — it lives only in the "Also Included" grid on
@@ -58,7 +66,7 @@ metadata (`description`, `og:`/`twitter:` descriptions, and the
 means adding `src/tasks.html`, a webpack entry, the nav dropdown link on **all
 ten** pages, and a `sitemap.xml` entry.
 
-The homepage metadata is the one place that enumerates every feature — when a
+The homepage metadata is the one place that enumerates shipped features — when a
 feature ships or changes name, update `src/index.html`'s meta descriptions and
 the JSON-LD `featureList` together. Pricing-card feature lists in
 `src/pricing.html` are a separate, plan-scoped list and only change when a
@@ -72,8 +80,8 @@ the app's OAuth consent page and required for AI connector directories) are
 long-form pages styled by `src/css/_legal.scss`. They are linked from the
 **Legal** footer column, which must stay identical on every page.
 
-They are **drafts**: every `<span class="legal__placeholder">` (LLC name,
-mailing address, support email, effective date, backup retention) must be
+They are **drafts**: every `<span class="legal__placeholder">`
+(mailing address, support email, effective date, backup retention) must be
 filled in and the pages reviewed by a lawyer before publishing. The privacy
 policy's service-provider table and the connector's tool list describe the
 Rails app's actual behaviour - update them when the app adds a service
