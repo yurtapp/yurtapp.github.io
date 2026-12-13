@@ -4,16 +4,16 @@ import { initCtaEvents } from './cta-events';
 
 const PRICES = {
   monthly: {
-    amount: 3,
+    amount: 5,
     cents: '00',
-    formatted: '3',
+    formatted: '5',
     period: '/ mo',
     perProp: 'per property, per month',
   },
   yearly: {
-    amount: 24,
+    amount: 48,
     cents: '00',
-    formatted: '24',
+    formatted: '48',
     period: '/ yr',
     perProp: 'per property, per year · save $12',
   },
