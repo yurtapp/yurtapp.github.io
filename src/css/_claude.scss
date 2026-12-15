@@ -1,0 +1,136 @@
+@use 'variables' as *;
+
+// ─── /claude landing page ─────────────────────────────────────────────────────
+// Only what the shared landing, feature and more-features partials don't
+// already cover.
+
+// Screenshots with a transparent background: a border or a box-shadow would
+// trace the image's rectangular box instead of its visible shape
+.feature__mockup--transparent {
+  border: 0;
+  border-radius: 0;
+  box-shadow: none;
+}
+
+// "What you can do" has seven cards, so it goes three across on wide screens
+.more-features--three {
+  @media (min-width: $bp-lg) {
+    grid-template-columns: repeat(3, 1fr);
+  }
+}
+
+// ─── Try asking ───────────────────────────────────────────────────────────────
+
+.prompt-cards {
+  display: grid;
+  grid-template-columns: 1fr;
+  gap: 1.25rem;
+  max-width: 960px;
+  margin: 0 auto;
+
+  @media (min-width: $bp-md) {
+    grid-template-columns: 1fr 1fr;
+  }
+}
+
+// Styled as a sent chat message: rounded, with a squared-off tail corner
+.prompt-card {
+  padding: 1.25rem 1.5rem;
+  font-size: $text-lg;
+  font-weight: 500;
+  line-height: 1.5;
+  color: $dark-cornflower-blue;
+  background: $alice-blue;
+  border-radius: $radius-xl $radius-xl $radius-sm $radius-xl;
+  box-shadow: $shadow-sm;
+}
+
+// ─── Get started ──────────────────────────────────────────────────────────────
+
+.get-started {
+  max-width: 720px;
+  padding: 0 $container-padding;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.get-started__logos {
+  display: flex;
+  gap: 1.25rem;
+  align-items: center;
+  justify-content: center;
+  margin-bottom: 2rem;
+}
+
+.get-started__logo {
+  width: 64px;
+  height: 64px;
+  object-fit: contain;
+}
+
+.get-started__plus {
+  font-size: $text-3xl;
+  font-weight: 300;
+  color: $color-text-muted;
+}
+
+.get-started__steps {
+  padding: 2rem 2rem 2rem 3.5rem;
+  margin: 1rem 0 2rem;
+  text-align: left;
+  list-style: decimal;
+  background: $white;
+  border: 1px solid $color-border;
+  border-radius: $radius-xl;
+  box-shadow: $shadow-md;
+
+  li {
+    padding-left: 0.5rem;
+    font-size: $text-lg;
+    line-height: 1.6;
+    color: $color-text-body;
+
+    + li {
+      margin-top: 1rem;
+    }
+
+    &::marker {
+      font-weight: 700;
+      color: $color-accent;
+    }
+  }
+
+  strong {
+    color: $color-text-dark;
+  }
+
+  a {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}
+
+.get-started__url {
+  display: block;
+  padding: 0.75rem 1rem;
+  margin-top: 0.75rem;
+  overflow-x: auto;
+  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  font-size: $text-base;
+  color: $color-text-dark;
+  white-space: nowrap;
+  background: $cultured;
+  border: 1px solid $color-border;
+  border-radius: $radius-md;
+}
+
+.get-started__note {
+  font-size: $text-base;
+  line-height: 1.7;
+  color: $color-text-body;
+
+  a {
+    color: $color-primary;
+    text-decoration: underline;
+  }
+}

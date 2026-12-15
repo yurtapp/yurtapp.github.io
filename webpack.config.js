@@ -114,6 +114,13 @@ var config = {
     }),
     new HtmlWebpackPlugin({
       hash: true,
+      filename: 'claude/index.html',
+      template: './src/claude.html',
+      chunks: ['main'],
+      templateParameters: { isProd: isProd }
+    }),
+    new HtmlWebpackPlugin({
+      hash: true,
       filename: 'terms/index.html',
       template: './src/terms.html',
       chunks: ['main'],

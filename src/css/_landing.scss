@@ -81,7 +81,9 @@ $photo-hem: 64px;
     }
   }
 
-  // Photo-backed variant — currently only /recurring-bills.
+  // Photo-backed variant — /recurring-bills and /claude. Each artwork must be
+  // 1456×816 ($photo-aspect) with its subject on the right; pages other than
+  // /recurring-bills swap the image in with a modifier below.
   // The artwork is 16:9 with its subject on the right, which pulls the layout
   // two different ways:
   // - From $bp-lg up the artwork takes the right $photo-desktop-width of the
@@ -151,6 +153,10 @@ $photo-hem: 64px;
         margin-left: 0;
       }
     }
+  }
+
+  &--photo-claude {
+    background-image: url('/images/man-asking-ai-about-warranty.png');
   }
 }
 
