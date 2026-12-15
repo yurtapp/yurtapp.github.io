@@ -83,9 +83,11 @@ the app's OAuth consent page and required for AI connector directories) are
 long-form pages styled by `src/css/_legal.scss`. They are linked from the
 **Legal** footer column, which must stay identical on every page.
 
-They are **drafts**: every `<span class="legal__placeholder">`
-(mailing address, support email, effective date, backup retention) must be
-filled in and the pages reviewed by a lawyer before publishing. The privacy
+They are **drafts** until reviewed by a lawyer. All placeholders are filled in
+(effective date December 3, 2026, `support@yurthome.co`, the Northwest
+Registered Agent mailing address, 8-week backup retention); the
+`.legal__placeholder` class in `_legal.scss` remains for marking any future
+gaps. If a page changes materially, update its effective date. The privacy
 policy's service-provider table and the connector's tool list describe the
 Rails app's actual behaviour - update them when the app adds a service
 (e.g. a new email or analytics provider) or connector tools.
