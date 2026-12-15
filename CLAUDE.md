@@ -25,7 +25,7 @@ including all marketing copy, the name is just **Yurt**.
 | `docs/` | **Build output — never edit.** `yarn build` deletes everything here except `CNAME`. |
 
 Two webpack entries: `pricing.html` gets its own `pricing` chunk; every other
-page (`index`, `404`, the three feature pages and the four legal pages) uses
+page (`index`, `404`, the three feature pages, `claude` and the four legal pages) uses
 `main`. Anything that must run on all pages has to be wired into **both** entry
 points.
 
@@ -67,7 +67,18 @@ dropdown, the footer tagline, and `sitemap.xml`. It *is* named in the homepage
 metadata (`description`, `og:`/`twitter:` descriptions, and the
 `SoftwareApplication` `featureList` in the JSON-LD block). Promoting it later
 means adding `src/tasks.html`, a webpack entry, the nav dropdown link on **all
-ten** pages, and a `sitemap.xml` entry.
+eleven** pages, and a `sitemap.xml` entry.
+
+`/claude` (`src/claude.html`, "Yurt for Claude") is the marketing page for the
+Claude connector, and the link given to the Connectors Directory. It sits in the
+Features dropdown and footer Product column on every page. Its "What you can do"
+cards and "Get started" steps mirror `src/connector.html` (the tool table and
+section 1), so change them together. Its hero reuses the `landing-hero--photo`
+layout from `/recurring-bills` with its own artwork, which must be the same
+1456×816. Still a placeholder, marked `TODO` in the HTML: the "Connect in
+Claude" directory-listing button. The Claude logos in `src/images/logos/`
+(`claude-icon.svg`, `claude.svg`) are Anthropic's official marks, supplied by
+hand; follow Anthropic's brand guidelines when using them.
 
 The homepage metadata is the one place that enumerates shipped features — when a
 feature ships or changes name, update `src/index.html`'s meta descriptions and
@@ -118,7 +129,7 @@ The snippet loads Plausible through the Rails app's **first-party proxy**, not
 `plausible.init({ endpoint: 'https://app.yurthome.co/pa/e' })`. Absolute URLs,
 because this site is a different host from the proxy. Ad blockers match on the
 `plausible.io` domain, so hitting it directly loses the tracker and every event.
-The snippet is duplicated across all ten `src/*.html` files — change them
+The snippet is duplicated across all eleven `src/*.html` files — change them
 together.
 
 ## Attribution
