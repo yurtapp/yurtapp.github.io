@@ -110,24 +110,20 @@
   }
 }
 
-.get-started__url {
-  display: block;
-  padding: 0.75rem 1rem;
-  margin-top: 0.75rem;
-  overflow-x: auto;
-  font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
-  font-size: $text-base;
-  color: $color-text-dark;
-  white-space: nowrap;
-  background: $cultured;
-  border: 1px solid $color-border;
-  border-radius: $radius-md;
-}
-
 .get-started__note {
   font-size: $text-base;
   line-height: 1.7;
   color: $color-text-body;
+
+  code {
+    padding: 0.1rem 0.4rem;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 0.9em;
+    color: $color-text-dark;
+    background: $white;
+    border: 1px solid $color-border;
+    border-radius: $radius-sm;
+  }
 
   a {
     color: $color-primary;
