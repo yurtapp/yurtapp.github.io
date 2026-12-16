@@ -75,8 +75,9 @@ Features dropdown and footer Product column on every page. Its "What you can do"
 cards and "Get started" steps mirror `src/connector.html` (the tool table and
 section 1), so change them together. Its hero reuses the `landing-hero--photo`
 layout from `/recurring-bills` with its own artwork, which must be the same
-1456×816. Still a placeholder, marked `TODO` in the HTML: the "Connect in
-Claude" directory-listing button. The Claude logos in `src/images/logos/`
+1456×816. Both pages send Claude users to the directory listing,
+`https://claude.ai/directory/yurt`; the raw `https://app.yurthome.co/mcp` URL is
+only offered for other assistants. The Claude logos in `src/images/logos/`
 (`claude-icon.svg`, `claude.svg`) are Anthropic's official marks, supplied by
 hand; follow Anthropic's brand guidelines when using them.
 
