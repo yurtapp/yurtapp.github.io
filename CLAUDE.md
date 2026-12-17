@@ -58,6 +58,7 @@ from `src/fonts/golos-text/`; it must be `@use`d by both `main.scss` and
 | Tasks and automated reminders | — | "Also Included" card |
 | Document storage (Plus plan only) | — | "Also Included" card |
 | Collaborators | — | "Also Included" card |
+| Home Report (all spending, by category) | — | Full feature section (`#home-report`, not linked) |
 | Vehicle history | — | "Also Included" card, `Coming Soon` badge (keep out of the metadata until it ships) |
 
 Tasks (one-off and recurring tasks/reminders) shipped in the app but has no
