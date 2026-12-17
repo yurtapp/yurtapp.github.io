@@ -108,6 +108,10 @@
     color: $dark-purple;
   }
 
+  &--flickr-blue {
+    color: $flickr-blue;
+  }
+
   &--yellow {
     color: darken-approx($canary-yellow);
 
@@ -180,6 +184,16 @@
 
   &--purple {
     border-color: $dark-purple;
+  }
+
+  // The app's Home Report color
+  &--flickr-blue {
+    border-color: $flickr-blue;
+  }
+
+  // App screenshots aren't square, so show them whole instead of cropping
+  &--screenshot {
+    aspect-ratio: auto;
   }
 }
 
