@@ -94,7 +94,7 @@
     <main class="legal" aria-labelledby="legal-title">
       <div class="legal__inner">
         <h1 class="legal__title" id="legal-title">Privacy Policy</h1>
-        <p class="legal__updated">Effective <time datetime="2026-12-03">December 3, 2026</time></p>
+        <p class="legal__updated">Effective <time datetime="2026-12-21">December 21, 2026</time></p>
 
         <div class="legal__summary">
           <p>
@@ -142,6 +142,8 @@
             vendors, photos, receipts, notes, tasks, recurring reminders, and documents you upload
             (such as manuals, warranties and insurance policies) — plus an optional profile
             photo.</li>
+          <li><strong>Forwarded emails:</strong> we receive every email sent to a property's private
+            Yurt address, including its sender, subject, text and attachments.</li>
           <li><strong>Invitations:</strong> if you invite someone to a property, we store their email
             address and send them an invitation email.</li>
           <li><strong>Messages to us:</strong> support requests and product feedback you send from
@@ -188,10 +190,12 @@
 
         <h2 id="ai">4. AI features</h2>
         <p>
-          Receipt scanning and item photo scanning use an AI model provided by Anthropic, PBC.
-          Information is sent to Anthropic only when you scan a receipt or an item photo, and only
-          what's needed to read it:
+          Receipt scanning, item photo scanning and email forwarding use Claude, an AI model
+          provided by Anthropic, PBC. Information is sent to Anthropic only when you use one of
+          these features, as described below.
         </p>
+        <h3>Receipt and item photo scanning</h3>
+        <p>When you scan a receipt or an item photo, we send Anthropic:</p>
         <ul>
           <li>the image you upload (a receipt, or a photo of an item or its label);</li>
           <li>your property's name and currency; and</li>
@@ -202,6 +206,33 @@
           Scanned images are used only to fill in the form. We don't store them unless you add
           them to an item yourself.
         </p>
+        <h3>Email forwarding</h3>
+        <p>
+          If email forwarding is turned on for a property, emails sent to its private Yurt address
+          are read by Claude automatically, to work out whether they confirm a payment. This applies
+          to any email sent to that address, whoever sends it, including emails forwarded by a rule
+          you've set up. For each email, we send Anthropic:
+        </p>
+        <ul>
+          <li>the email's sender, date, subject and text;</li>
+          <li>image and PDF attachments, such as a receipt or invoice;</li>
+          <li>your property's name and currency; and</li>
+          <li>your property's recurring bills (their names, amounts, how often they're due and
+            whether they're on autopay) and its list of expense categories, so the payment can be
+            matched to them.</li>
+        </ul>
+        <p>
+          If the email confirms a payment, Yurt saves it as a paid bill or an expense without asking
+          you to review it first. Everyone on the property is then emailed what was recorded, or that
+          nothing was, usually with the original email's sender and subject.
+        </p>
+        <p>
+          Forward only payment confirmations, and avoid emails with sensitive details you don't want
+          processed this way. Anyone on the property can turn forwarding off, or replace the address,
+          on the property's Integrations page. Emails that arrive while forwarding is off aren't sent
+          to Anthropic.
+        </p>
+        <h3>How Anthropic handles this data</h3>
         <p>
           We use Anthropic's commercial API, under terms that prohibit Anthropic from using this
           data to train its models. Anthropic may retain inputs and outputs for a limited period to
@@ -261,7 +292,7 @@
               <tr>
                 <td>DigitalOcean</td>
                 <td>Stores uploaded files</td>
-                <td>Photos, receipts, documents and profile photos</td>
+                <td>Photos, receipts, documents, profile photos and emails you forward to Yurt</td>
               </tr>
               <tr>
                 <td>Stripe</td>
@@ -270,13 +301,15 @@
               </tr>
               <tr>
                 <td>Mailgun</td>
-                <td>Sends email</td>
-                <td>Name, email address and email contents (such as a bill's name and due date)</td>
+                <td>Sends email, and receives emails you forward to Yurt</td>
+                <td>Name, email address and email contents (such as a bill's name and due date), and
+                  the full contents of emails you forward, including attachments</td>
               </tr>
               <tr>
                 <td>Anthropic</td>
                 <td>AI features</td>
-                <td>Receipt and item images you scan, and basic property details (see <a href="#ai">AI features</a>)</td>
+                <td>Receipt and item images you scan, emails you forward to Yurt and their attachments,
+                  and property details such as your recurring bills (see <a href="#ai">AI features</a>)</td>
               </tr>
               <tr>
                 <td>Google</td>
@@ -330,6 +363,10 @@
             them.</li>
           <li><strong>When you delete a record,</strong> it's removed from the Service right
             away.</li>
+          <li><strong>Emails forwarded to Yurt</strong> are deleted, with their attachments, 30 days
+            after we process them. That includes emails we ignore, such as those that arrive while
+            forwarding is turned off. Deleting a bill payment or expense recorded from an email doesn't
+            delete the email sooner.</li>
           <li><strong>When you delete a property or your account,</strong> it's deactivated
             immediately and permanently deleted, along with its records and uploaded files, after 30
             days. Until then you can contact us to restore it. Deleting your account also deletes
@@ -348,7 +385,8 @@
           <li><strong>See and correct</strong> your information in the app at any time;</li>
           <li><strong>Delete</strong> records, properties or your entire account in the app;</li>
           <li><strong>Get a copy</strong> of your data by emailing <a href="mailto:support@yurthome.co">support@yurthome.co</a>;</li>
-          <li><strong>Turn off reminders</strong> for individual bills; and</li>
+          <li><strong>Turn off reminders</strong> for individual bills;</li>
+          <li><strong>Turn off email forwarding</strong> for a property; and</li>
           <li><strong>Disconnect</strong> AI assistants you've connected.</li>
         </ul>
         <p>
