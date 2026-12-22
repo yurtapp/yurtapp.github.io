@@ -97,7 +97,8 @@ long-form pages styled by `src/css/_legal.scss`. They are linked from the
 **Legal** footer column, which must stay identical on every page.
 
 They are **drafts** until reviewed by a lawyer. All placeholders are filled in
-(effective date December 3, 2026, `support@yurthome.co`, the Northwest
+(effective date December 3, 2026, or December 21, 2026 for the terms
+and privacy policy, `support@yurthome.co`, the Northwest
 Registered Agent mailing address, 8-week backup retention); the
 `.legal__placeholder` class in `_legal.scss` remains for marking any future
 gaps. If a page changes materially, update its effective date. The privacy
