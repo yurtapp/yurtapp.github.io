@@ -201,3 +201,20 @@ $photo-hem: 64px;
   align-items: center;
   justify-content: center;
 }
+
+// Small print under the hero button. $color-text-body rather than
+// $color-text-muted, which is too light to meet WCAG AA on the hero background.
+.landing-hero__note {
+  margin-top: 1rem;
+  font-size: $text-sm;
+  color: $color-text-body;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
+}
