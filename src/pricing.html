@@ -173,7 +173,7 @@
       <div class="pricing-section__inner">
         <!-- Billing toggle -->
         <div class="pricing-toggle" role="group" aria-label="Billing frequency">
-          <span class="pricing-toggle__label" id="label-monthly" aria-label="Pay monthly"
+          <span class="pricing-toggle__label is-active" id="label-monthly" aria-label="Pay monthly"
             >Pay Monthly</span
           >
 
@@ -181,7 +181,7 @@
             class="pricing-toggle__switch"
             aria-label="Switch between monthly and annual billing"
           >
-            <input type="checkbox" id="billing-toggle" role="switch" aria-checked="true" />
+            <input type="checkbox" id="billing-toggle" role="switch" />
             <span class="pricing-toggle__track" aria-hidden="true"></span>
           </label>
 
@@ -312,13 +312,11 @@
               aria-label="Price display — updates when billing frequency changes"
             >
               <span class="pricing-card__dollar" aria-hidden="true">$</span>
-              <span class="pricing-card__amount" id="price-amount">48</span>
-              <span class="pricing-card__period" id="price-period">/ yr</span>
+              <span class="pricing-card__amount" id="price-amount">5</span>
+              <span class="pricing-card__period" id="price-period">/ mo</span>
             </div>
 
-            <p class="pricing-card__per-prop" id="price-per-prop">
-              per property, per year · save $12
-            </p>
+            <p class="pricing-card__per-prop" id="price-per-prop">per property, per month</p>
 
             <a
               href="https://app.yurthome.co/signup?plan=plus"
