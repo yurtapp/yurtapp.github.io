@@ -60,7 +60,7 @@ from `src/fonts/golos-text/`; it must be `@use`d by both `main.scss` and
 | Paint colors (5 on the free plan, unlimited on Plus) | — | "Also Included" card |
 | Collaborators | — | "Also Included" card |
 | Home Report (all spending, by category) | — | Full feature section (`#home-report`, not linked) |
-| Vehicle history | — | "Also Included" card, `Coming Soon` badge (keep out of the metadata until it ships) |
+| Vehicle history, called "Vehicle Log" in the app (Plus plan only) | — | "Also Included" card |
 
 Tasks (one-off and recurring tasks/reminders) shipped in the app but has no
 landing page of its own — it lives only in the "Also Included" grid on
@@ -98,7 +98,7 @@ long-form pages styled by `src/css/_legal.scss`. They are linked from the
 **Legal** footer column, which must stay identical on every page.
 
 They are **drafts** until reviewed by a lawyer. All placeholders are filled in
-(effective date December 3, 2026 for the billing policy, and December 22, 2026
+(effective date December 3, 2026 for the billing policy, and December 25, 2026
 for the terms, the privacy policy and the connector page, `support@yurthome.co`, the Northwest
 Registered Agent mailing address, 8-week backup retention); the
 `.legal__placeholder` class in `_legal.scss` remains for marking any future
