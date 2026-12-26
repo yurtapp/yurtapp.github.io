@@ -203,6 +203,21 @@
   &--screenshot {
     aspect-ratio: auto;
   }
+
+  // A phone-shaped screenshot, which would tower over the copy at full width
+  &--tall {
+    display: block;
+    max-width: 360px;
+    margin: 0 auto;
+  }
+
+  // Trails off at the bottom, border included, to show that there's more
+  &--fade {
+    border-bottom: 0;
+    border-bottom-right-radius: 0;
+    border-bottom-left-radius: 0;
+    mask-image: linear-gradient(180deg, #000 70%, transparent 97%);
+  }
 }
 
 .feature__body {
@@ -210,6 +225,22 @@
   font-size: $text-lg;
   line-height: 1.7;
   color: $color-text-body;
+}
+
+.feature__note {
+  margin-top: 1.75rem;
+  font-size: $text-base;
+  line-height: 1.7;
+  color: $color-text-body;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
 }
 
 .feature__list {
@@ -225,15 +256,6 @@
   font-size: $text-xl;
   line-height: 1.5;
   color: $color-text-body;
-
-  a {
-    text-decoration: underline;
-    text-underline-offset: 0.15em;
-
-    &:hover {
-      color: $color-primary;
-    }
-  }
 }
 
 .feature__check {
