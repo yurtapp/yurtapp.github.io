@@ -1,0 +1,485 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Vehicle Maintenance Log — Yurt</title>
+    <meta
+      name="description"
+      content="Keep a maintenance log for every car in your household. Record each service with its date, mileage and cost, or scan the invoice and let Yurt fill it in."
+    />
+    <meta property="og:title" content="Vehicle Maintenance Log — Yurt" />
+    <meta
+      property="og:description"
+      content="Every oil change, repair and set of tires, for every car you own. Keep your vehicle service history in Yurt."
+    />
+    <meta property="og:type" content="website" />
+    <meta property="og:url" content="https://yurthome.co/vehicle-log" />
+    <meta property="og:site_name" content="Yurt" />
+    <meta property="og:locale" content="en_US" />
+    <meta property="og:image" content="https://yurthome.co/images/og-image.png" />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <meta name="twitter:title" content="Vehicle Maintenance Log — Yurt" />
+    <meta
+      name="twitter:description"
+      content="Every oil change, repair and set of tires, for every car you own. Keep your vehicle service history in Yurt."
+    />
+    <meta name="twitter:image" content="https://yurthome.co/images/og-image.png" />
+    <link rel="canonical" href="https://yurthome.co/vehicle-log" />
+    <meta name="theme-color" content="#00343d" />
+    <link rel="icon" type="image/png" href="/images/logos/icon.png" />
+    <link rel="apple-touch-icon" href="/images/logos/icon.png" />
+    <link rel="stylesheet" href="/assets/main.css" />
+
+    <% if (isProd) { %>
+    <!-- Privacy-friendly analytics -->
+    <script async src="https://app.yurthome.co/pa.js"></script>
+    <script>
+      ((window.plausible =
+        window.plausible ||
+        function () {
+          (plausible.q = plausible.q || []).push(arguments);
+        }),
+        (plausible.init =
+          plausible.init ||
+          function (i) {
+            plausible.o = i || {};
+          }));
+      plausible.init({ endpoint: 'https://app.yurthome.co/pa/e' });
+    </script>
+    <% } %>
+
+    <script type="application/ld+json">
+      {
+        "@context": "https://schema.org",
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Home", "item": "https://yurthome.co/" },
+          {
+            "@type": "ListItem",
+            "position": 2,
+            "name": "Vehicle Log",
+            "item": "https://yurthome.co/vehicle-log"
+          }
+        ]
+      }
+    </script>
+  </head>
+  <body>
+    <!-- ─── Navigation ──────────────────────────────────────────────────────── -->
+    <header class="site-header">
+      <nav class="nav" aria-label="Main navigation">
+        <div class="nav__inner">
+          <a href="/" class="nav__logo" aria-label="Yurt home">
+            <img
+              src="/images/logos/full-no-bg.png"
+              alt="Yurt Logo"
+              class="nav__logo-mark"
+              height="20px"
+              loading="eager"
+            />
+          </a>
+
+          <div class="nav__actions" data-cta="nav">
+            <a href="https://app.yurthome.co/login" class="nav__login btn btn--white">Log in</a>
+            <a href="https://app.yurthome.co/signup" class="btn btn--primary">Start for Free</a>
+          </div>
+        </div>
+      </nav>
+
+      <div class="subnav">
+        <nav class="subnav__inner" aria-label="Secondary navigation">
+          <div class="nav__dropdown">
+            <button class="nav__dropdown-trigger" aria-expanded="false" aria-haspopup="true">
+              Features
+              <svg
+                class="nav__dropdown-chevron"
+                width="12"
+                height="12"
+                viewBox="0 0 12 12"
+                aria-hidden="true"
+              >
+                <path
+                  d="M2 4l4 4 4-4"
+                  stroke="currentColor"
+                  stroke-width="1.5"
+                  stroke-linecap="round"
+                  stroke-linejoin="round"
+                  fill="none"
+                />
+              </svg>
+            </button>
+            <div class="nav__dropdown-menu">
+              <a href="/expense-tracking">Expense Tracking</a>
+              <a href="/home-inventory">Home Inventory</a>
+              <a href="/recurring-bills">Recurring Bills</a>
+              <a href="/vehicle-log">Vehicle Log</a>
+              <a href="/claude">Yurt for Claude</a>
+            </div>
+          </div>
+          <a href="/pricing">Pricing</a>
+          <a href="https://app.yurthome.co/login" class="subnav__login">Log in</a>
+        </nav>
+      </div>
+    </header>
+
+    <!-- ─── Landing hero ────────────────────────────────────────────────────── -->
+    <header
+      class="landing-hero landing-hero--orange landing-hero--photo landing-hero--photo-vehicles"
+      aria-labelledby="landing-title"
+    >
+      <div class="landing-hero__inner">
+        <p class="feature__tag feature__tag--orange landing-hero__eyebrow">
+          <svg
+            width="24px"
+            fill="currentColor"
+            viewBox="0 0 24 24"
+            xmlns="http://www.w3.org/2000/svg"
+          >
+            <path
+              d="M18.92 6.01C18.72 5.42 18.16 5 17.5 5h-11c-.66 0-1.21.42-1.42 1.01L3 12v8c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-1h12v1c0 .55.45 1 1 1h1c.55 0 1-.45 1-1v-8l-2.08-5.99zM6.85 7h10.29l1.08 3.11H5.77L6.85 7zM19 17H5v-5h14v5z"
+            />
+            <circle cx="7.5" cy="14.5" r="1.5" />
+            <circle cx="16.5" cy="14.5" r="1.5" />
+          </svg>
+          Vehicle Log
+        </p>
+        <h1 class="landing-hero__title" id="landing-title">
+          A Service History for Every Car You Own
+        </h1>
+        <p class="landing-hero__sub">
+          When were the tires last replaced? What did those brakes cost? Yurt keeps the
+          <span class="landing-hero__chip">maintenance</span> and
+          <span class="landing-hero__chip">costs</span> for every vehicle in your household, right
+          next to the rest of your home records.
+        </p>
+        <div class="landing-hero__actions" data-cta="hero">
+          <a href="https://app.yurthome.co/signup?plan=plus" class="btn btn--accent btn--lg">
+            Get Started
+          </a>
+        </div>
+        <p class="landing-hero__note">
+          Included with <a href="/pricing">Homeowner Plus</a>, $5/month per property.
+        </p>
+      </div>
+    </header>
+
+    <!-- ─── Feature detail ──────────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="detail-title">
+      <div class="feature">
+        <div class="feature__visual">
+          <img
+            src="/images/mobile-vehicle-log.png"
+            alt="Vehicle Log on a phone, listing past services with their dates, mileage and costs"
+            width="400px"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="feature__copy">
+          <h2 class="feature__title" id="detail-title">Clear Out the Glovebox</h2>
+          <ul class="feature__list" role="list">
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Record what was done, when, at what mileage and what it cost
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Keep a separate history for each car, truck or motorcycle
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              See what each vehicle really costs you, and how that adds to your household spending
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Share it with your partner, so you both know what's been done
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Look up any past repair in seconds, at the mechanic's or when it's time to sell
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Scan paperwork ──────────────────────────────────────────────────── -->
+    <section class="section section--alt" aria-labelledby="scan-title">
+      <div class="feature feature--reverse">
+        <div class="feature__visual">
+          <img
+            src="/images/a-car-in-an-auto-body-shop-sm.png"
+            alt="A mechanic working underneath a car raised on a lift"
+            class="feature__image feature__image--orange feature__image--screenshot"
+            width="600"
+            height="452"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="feature__copy">
+          <h2 class="feature__title" id="scan-title">Back From the Shop? Just Scan the Invoice</h2>
+          <ul class="feature__list" role="list">
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Take a photo of the paperwork, or upload the PDF
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Yurt reads the date, mileage, cost and the work that was done
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Check the details, then save. No typing it all in
+            </li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── AI assistants ───────────────────────────────────────────────────── -->
+    <section class="section" aria-labelledby="assistant-title">
+      <div class="feature">
+        <div class="feature__visual">
+          <img
+            src="/images/mcp-vehicle-log-cropped.png"
+            alt="A chat where someone attaches their car's service PDFs, and an AI assistant adds all three visits to Yurt's Vehicle Log"
+            class="feature__image feature__image--orange feature__image--screenshot feature__image--tall feature__image--fade"
+            width="1224"
+            height="2232"
+            loading="lazy"
+          />
+        </div>
+
+        <div class="feature__copy">
+          <h2 class="feature__title" id="assistant-title">Get Even More Out of Your Vehicle Log</h2>
+          <p class="feature__body">
+            Connect Yurt to your favorite AI assistant and hand over that pile of vehicle paperwork.
+            It reads every invoice and keeps your log up to date, so managing your cars gets even
+            easier.
+          </p>
+          <ul class="feature__list" role="list">
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Catch up on years of paperwork in a single message
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Log new work as it happens: "New tires on the RAV4 today, $640"
+            </li>
+            <li class="feature__list-item">
+              <span class="feature__check feature__check--orange" aria-hidden="true">
+                <svg viewBox="0 0 11 11">
+                  <path
+                    d="M1.5 5.5l2.5 2.5 5.5-5.5"
+                    stroke="#6b5800"
+                    stroke-width="1.8"
+                    stroke-linecap="round"
+                    stroke-linejoin="round"
+                    fill="none"
+                  />
+                </svg>
+              </span>
+              Ask instead of searching: "When were the brakes last done?"
+            </li>
+          </ul>
+          <p class="feature__note">
+            Works with <a href="/claude">Claude</a> and other AI assistants that support MCP.
+            <a href="/connector#connect">See how to connect</a>.
+          </p>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Persona CTA ─────────────────────────────────────────────────────── -->
+    <section class="cta-persona" aria-labelledby="cta-title">
+      <div class="cta-persona__inner">
+        <div class="cta-persona__media">
+          <img
+            src="/images/persona-sm.png"
+            alt="A parent relaxing on the couch with their two children"
+            loading="lazy"
+          />
+        </div>
+        <div class="cta-persona__content">
+          <h2 class="cta-persona__title" id="cta-title">
+            Spend time living in your home, not managing it
+          </h2>
+          <div class="cta-persona__actions" data-cta="banner">
+            <a href="https://app.yurthome.co/signup?plan=plus" class="btn btn--white btn--lg">
+              Get Started
+            </a>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ─── Footer ──────────────────────────────────────────────────────────── -->
+    <footer class="footer" aria-label="Site footer">
+      <div class="footer__inner">
+        <div class="footer__top">
+          <div class="footer__brand">
+            <a href="/" class="footer__logo" aria-label="Yurt home">
+              <span class="footer__logo-mark" aria-hidden="true">
+                <img src="/images/logos/icon.png" alt="Yurt Logo" loading="eager" />
+              </span>
+              Yurt
+            </a>
+            <p class="footer__tagline">
+              The all-in-one home management app. Track expenses, manage inventory, and stay on top
+              of your bills.
+            </p>
+            <p class="footer__maker" style="font-size: 1.125rem">
+              Proudly built in Atlanta, USA 🇺🇸
+            </p>
+          </div>
+
+          <nav class="footer__links" aria-label="Footer navigation">
+            <div class="footer__col">
+              <span class="footer__col-title">Product</span>
+              <a href="/recurring-bills">Recurring Bills</a>
+              <a href="/home-inventory">Home Inventory</a>
+              <a href="/expense-tracking">Expense Tracking</a>
+              <a href="/vehicle-log">Vehicle Log</a>
+              <a href="/claude">Yurt for Claude</a>
+              <a href="/pricing">Pricing</a>
+            </div>
+            <div class="footer__col" data-cta="footer">
+              <span class="footer__col-title">Account</span>
+              <a href="https://app.yurthome.co/login">Log In</a>
+              <a href="https://app.yurthome.co/signup">Sign Up Free</a>
+            </div>
+            <div class="footer__col">
+              <span class="footer__col-title">Legal</span>
+              <a href="/terms">Terms of Service</a>
+              <a href="/privacy">Privacy Policy</a>
+              <a href="/billing-policy">Billing Policy</a>
+              <a href="/connector">Yurt Connector</a>
+            </div>
+          </nav>
+        </div>
+
+        <div class="footer__bottom">
+          <p class="footer__copy">
+            &copy; <%= new Date().getFullYear() %> Yurt Home Management LLC. All rights reserved.
+          </p>
+        </div>
+      </div>
+    </footer>
+
+    <script src="/assets/main.js"></script>
+  </body>
+</html>
