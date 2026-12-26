@@ -94,7 +94,7 @@
     <main class="legal" aria-labelledby="legal-title">
       <div class="legal__inner">
         <h1 class="legal__title" id="legal-title">Yurt Connector</h1>
-        <p class="legal__updated">Updated <time datetime="2026-12-15">December 15, 2026</time></p>
+        <p class="legal__updated">Updated <time datetime="2026-12-25">December 25, 2026</time></p>
 
         <div class="legal__summary">
           <p>
@@ -180,6 +180,22 @@
                   delete documents. Files are uploaded in the app; the connector can't upload, open
                   or download them</td>
               </tr>
+              <tr>
+                <td>Paint colors</td>
+                <td>List and search your saved colors, look up a paint by brand, name or code, and
+                  add a color. Photos are added in the app</td>
+              </tr>
+              <tr>
+                <td>Vehicles</td>
+                <td>List, view, add, update, archive and restore vehicles, and look up makes and
+                  models. Vehicles can only be deleted in the app</td>
+              </tr>
+              <tr>
+                <td>Vehicle log</td>
+                <td>List, filter by vehicle, date and cost, view, create, update and delete entries
+                  for the work done on a vehicle, with its cost and mileage. Service paperwork is
+                  scanned in the app</td>
+              </tr>
             </tbody>
           </table>
         </div>
@@ -200,6 +216,9 @@
           <li>"What's still on our to-do list? Mark cleaning the gutters as done."</li>
           <li>"Which items have a warranty that expires in the next six months?"</li>
           <li>"Which documents do we have for the furnace? Link the furnace manual to it."</li>
+          <li>"Here's a photo of my paint can. Add it as the living room color."</li>
+          <li>"Log an oil change on the Odyssey, $89.95 at 62,480 miles."</li>
+          <li>"When did we last replace the tires on the truck?"</li>
         </ul>
 
         <h2 id="permissions">4. Permissions and safety</h2>
@@ -224,14 +243,17 @@
         <p>
           Yurt receives only the tool requests your assistant sends — for example, "list unpaid
           bills for this property" or "create an expense of $65 called HVAC filters". <strong>Yurt
-          never receives your conversation</strong> with the assistant. When you connect, we also
-          record the name the assistant registered with and the address it returns you to.
+          never receives your conversation</strong> with the assistant. If you share a photo with
+          your assistant, such as a paint can, Yurt receives only the details it reads from it, never
+          the photo. When you connect, we also record the name the assistant registered with and the
+          address it returns you to.
         </p>
         <h3>What your assistant receives</h3>
         <p>
           Your assistant receives the results of the tools it uses: the bills, payments, items,
-          expenses, tasks, reminders and documents it asks for (for documents, their names, dates and
-          file details, never the files themselves). Once returned, that information is handled under the assistant
+          expenses, tasks, reminders, documents, paint colors, vehicles and vehicle log entries it asks for
+          (for documents, their names, dates and file details, never the files themselves; for vehicles,
+          their details, including the VIN if you've added it). Once returned, that information is handled under the assistant
           provider's own privacy policy (for Claude, Anthropic's privacy policy), including how long
           it's kept and whether it's used for training. Check your assistant's settings for those
           choices.
