@@ -81,8 +81,8 @@ document.addEventListener('DOMContentLoaded', () => {
 
   toggleInput.addEventListener('change', update);
 
-  // Default to yearly
-  toggleInput.checked = true;
+  // Default to monthly — matches the prices in the initial HTML
+  toggleInput.checked = false;
   update();
 
   // ─── FAQ accordion ──────────────────────────────────────────────────────────

@@ -62,7 +62,7 @@
             "name": "Can I try Yurt for free?",
             "acceptedAnswer": {
               "@type": "Answer",
-              "text": "Yes! Our free Homeowner Basic plan lets you manage unlimited items, track expenses and monthly bills, and stay on top of tasks and reminders for one property. No credit card required — just sign up and start organizing your home immediately."
+              "text": "Yes! Our free Homeowner Basic plan lets you manage unlimited items, track expenses and monthly bills, and stay on top of tasks for one property. No credit card required — just sign up and start organizing your home immediately."
             }
           },
           {
@@ -173,7 +173,7 @@
       <div class="pricing-section__inner">
         <!-- Billing toggle -->
         <div class="pricing-toggle" role="group" aria-label="Billing frequency">
-          <span class="pricing-toggle__label" id="label-monthly" aria-label="Pay monthly"
+          <span class="pricing-toggle__label is-active" id="label-monthly" aria-label="Pay monthly"
             >Pay Monthly</span
           >
 
@@ -181,7 +181,7 @@
             class="pricing-toggle__switch"
             aria-label="Switch between monthly and annual billing"
           >
-            <input type="checkbox" id="billing-toggle" role="switch" aria-checked="true" />
+            <input type="checkbox" id="billing-toggle" role="switch" />
             <span class="pricing-toggle__track" aria-hidden="true"></span>
           </label>
 
@@ -279,23 +279,7 @@
                     />
                   </svg>
                 </span>
-                Tasks & Reminders
-              </li>
-              <li class="pricing-card__feature">
-                <span class="pricing-card__check pricing-card__check--blue" aria-hidden="true">
-                  <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="9" cy="9" r="9" fill="#E4F0FE" />
-                    <path
-                      d="M5 9l2.5 2.5L13 6"
-                      stroke="#0066DB"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      fill="none"
-                    />
-                  </svg>
-                </span>
-                Save 5 Paint Colors
+                Track Maintenance Tasks & Todos
               </li>
               <li class="pricing-card__feature">
                 <span class="pricing-card__check pricing-card__check--blue" aria-hidden="true">
@@ -328,13 +312,11 @@
               aria-label="Price display — updates when billing frequency changes"
             >
               <span class="pricing-card__dollar" aria-hidden="true">$</span>
-              <span class="pricing-card__amount" id="price-amount">48</span>
-              <span class="pricing-card__period" id="price-period">/ yr</span>
+              <span class="pricing-card__amount" id="price-amount">5</span>
+              <span class="pricing-card__period" id="price-period">/ mo</span>
             </div>
 
-            <p class="pricing-card__per-prop" id="price-per-prop">
-              per property, per year · save $12
-            </p>
+            <p class="pricing-card__per-prop" id="price-per-prop">per property, per month</p>
 
             <a
               href="https://app.yurthome.co/signup?plan=plus"
@@ -362,7 +344,7 @@
                     />
                   </svg>
                 </span>
-                Track Expenses
+                Everything included in Homeowner Basic
               </li>
               <li class="pricing-card__feature">
                 <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
@@ -378,7 +360,7 @@
                     />
                   </svg>
                 </span>
-                Manage Unlimited Items
+                <span><strong>Recurring Reminders</strong> for Tasks & Maintenance</span>
               </li>
               <li class="pricing-card__feature">
                 <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
@@ -394,7 +376,7 @@
                     />
                   </svg>
                 </span>
-                Track Monthly Bills
+                <span><strong>Collaborator access</strong> for 1 or more Household partners</span>
               </li>
               <li class="pricing-card__feature">
                 <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
@@ -410,7 +392,10 @@
                     />
                   </svg>
                 </span>
-                Tasks & Reminders
+                <span
+                  ><strong>Document Storage</strong> - store manuals, receipts, warranties, and
+                  more</span
+                >
               </li>
               <li class="pricing-card__feature">
                 <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
@@ -426,55 +411,7 @@
                     />
                   </svg>
                 </span>
-                Unlimited Paint Colors
-              </li>
-              <li class="pricing-card__feature">
-                <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
-                  <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="9" cy="9" r="9" fill="rgba(29,175,139,0.12)" />
-                    <path
-                      d="M5 9l2.5 2.5L13 6"
-                      stroke="#1DAF8B"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      fill="none"
-                    />
-                  </svg>
-                </span>
-                Manage multiple Properties
-              </li>
-              <li class="pricing-card__feature">
-                <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
-                  <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="9" cy="9" r="9" fill="rgba(29,175,139,0.12)" />
-                    <path
-                      d="M5 9l2.5 2.5L13 6"
-                      stroke="#1DAF8B"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      fill="none"
-                    />
-                  </svg>
-                </span>
-                Store Documents
-              </li>
-              <li class="pricing-card__feature">
-                <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
-                  <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
-                    <circle cx="9" cy="9" r="9" fill="rgba(29,175,139,0.12)" />
-                    <path
-                      d="M5 9l2.5 2.5L13 6"
-                      stroke="#1DAF8B"
-                      stroke-width="1.8"
-                      stroke-linecap="round"
-                      stroke-linejoin="round"
-                      fill="none"
-                    />
-                  </svg>
-                </span>
-                Unlimited Collaborators
+                Track Paint Colors
               </li>
               <li class="pricing-card__feature">
                 <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
@@ -491,6 +428,22 @@
                   </svg>
                 </span>
                 Access to Yurt Support
+              </li>
+              <li class="pricing-card__feature">
+                <span class="pricing-card__check pricing-card__check--green" aria-hidden="true">
+                  <svg viewBox="0 0 18 18" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+                    <circle cx="9" cy="9" r="9" fill="rgba(29,175,139,0.12)" />
+                    <path
+                      d="M5 9l2.5 2.5L13 6"
+                      stroke="#1DAF8B"
+                      stroke-width="1.8"
+                      stroke-linecap="round"
+                      stroke-linejoin="round"
+                      fill="none"
+                    />
+                  </svg>
+                </span>
+                Manage multiple Properties
               </li>
             </ul>
           </div>
@@ -524,8 +477,8 @@
             </button>
             <div class="faq-item__answer" id="faq-1" role="region">
               Yes! Our free Homeowner Basic plan lets you manage unlimited items, track expenses and
-              monthly bills, and stay on top of tasks and reminders for one property. No credit card
-              required, just sign up and start organizing your home immediately.
+              monthly bills, and stay on top of tasks for one property. No credit card required, just
+              sign up and start organizing your home immediately.
             </div>
           </li>
 
