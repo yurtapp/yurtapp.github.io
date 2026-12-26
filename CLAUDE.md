@@ -25,7 +25,7 @@ including all marketing copy, the name is just **Yurt**.
 | `docs/` | **Build output — never edit.** `yarn build` deletes everything here except `CNAME`. |
 
 Two webpack entries: `pricing.html` gets its own `pricing` chunk; every other
-page (`index`, `404`, the three feature pages, `claude` and the four legal pages) uses
+page (`index`, `404`, the four feature pages, `claude` and the four legal pages) uses
 `main`. Anything that must run on all pages has to be wired into **both** entry
 points.
 
@@ -60,7 +60,7 @@ from `src/fonts/golos-text/`; it must be `@use`d by both `main.scss` and
 | Paint colors (5 on the free plan, unlimited on Plus) | — | "Also Included" card |
 | Collaborators | — | "Also Included" card |
 | Home Report (all spending, by category) | — | Full feature section (`#home-report`, not linked) |
-| Vehicle history, called "Vehicle Log" in the app (Plus plan only) | — | "Also Included" card |
+| Vehicle history, called "Vehicle Log" in the app (Plus plan only) | `/vehicle-log` | "Also Included" card, linked |
 
 Tasks (one-off and recurring tasks/reminders) shipped in the app but has no
 landing page of its own — it lives only in the "Also Included" grid on
@@ -68,8 +68,13 @@ landing page of its own — it lives only in the "Also Included" grid on
 dropdown, the footer tagline, and `sitemap.xml`. It *is* named in the homepage
 metadata (`description`, `og:`/`twitter:` descriptions, and the
 `SoftwareApplication` `featureList` in the JSON-LD block). Promoting it later
-means adding `src/tasks.html`, a webpack entry, the nav dropdown link on **all
-eleven** pages, and a `sitemap.xml` entry.
+means adding `src/tasks.html`, a webpack entry, the nav dropdown and footer links on **all
+twelve** pages, and a `sitemap.xml` entry.
+
+`/vehicle-log` is for a Plus-only feature, so its buttons go to
+`/signup?plan=plus` and say "Get Started" instead of "Start for Free". Its hero
+image, `two-cars-in-a-garage-banner.png`, is `two-cars-in-a-garage.png` cropped
+to 16:9 and mirrored, since the hero layout needs its subject on the right.
 
 `/claude` (`src/claude.html`, "Yurt for Claude") is the marketing page for the
 Claude connector, and the link given to the Connectors Directory. It sits in the

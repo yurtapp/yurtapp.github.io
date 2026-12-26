@@ -108,6 +108,10 @@
     color: $dark-purple;
   }
 
+  &--orange {
+    color: $burnt-orange;
+  }
+
   &--flickr-blue {
     color: $flickr-blue;
   }
@@ -186,6 +190,10 @@
     border-color: $dark-purple;
   }
 
+  &--orange {
+    border-color: $burnt-orange;
+  }
+
   // The app's Home Report color
   &--flickr-blue {
     border-color: $flickr-blue;
@@ -217,6 +225,15 @@
   font-size: $text-xl;
   line-height: 1.5;
   color: $color-text-body;
+
+  a {
+    text-decoration: underline;
+    text-underline-offset: 0.15em;
+
+    &:hover {
+      color: $color-primary;
+    }
+  }
 }
 
 .feature__check {
@@ -253,6 +270,11 @@
   &--purple {
     // Dark Purple
     background: rgb(79 20 200 / 60%);
+  }
+
+  &--orange {
+    // Burnt Orange
+    background: rgb(194 84 27 / 70%);
   }
 }
 
