@@ -103,9 +103,10 @@ long-form pages styled by `src/css/_legal.scss`. They are linked from the
 **Legal** footer column, which must stay identical on every page.
 
 They are **drafts** until reviewed by a lawyer. All placeholders are filled in
-(effective date December 3, 2026 for the billing policy, and December 25, 2026
-for the terms, the privacy policy and the connector page, `support@yurthome.co`, the Northwest
-Registered Agent mailing address, 8-week backup retention); the
+(effective date December 3, 2026 for the billing policy, December 25, 2026 for
+the terms and the connector page, and December 30, 2026 for the privacy policy,
+`support@yurthome.co`, the Northwest Registered Agent mailing address, 8-week
+backup retention); the
 `.legal__placeholder` class in `_legal.scss` remains for marking any future
 gaps. If a page changes materially, update its effective date. The privacy
 policy's service-provider table and the connector's tool list describe the
@@ -153,8 +154,8 @@ between this static site and the Rails app.
 
 - **Plausible** — aggregate, session-scoped, *last touch*. Answers "which
   channel is working this month."
-- **Rails database** — per-user, permanent, *first touch* (last touch also
-  stored). Answers "where did this specific user come from." Not yet built.
+- **Rails database** — per-user, permanent, *both touches*, though reports group
+  by last touch. Answers "where did this specific user come from."
 
 Do not try to reconcile their numbers.
 
@@ -205,7 +206,9 @@ tripwire for an unmarked CTA.
 5. **Both entry points.** New analytics wiring goes in `main.js` *and*
    `pricing.js`.
 
-**Status.** Everything on this site is implemented, including the proxy
-snippet. On the Rails side only the analytics proxy exists. The rest of the
-Rails half — reading the cookie, persisting `signup_attributions`, firing
-`Signup` / `Signup Started` — is specified in `ATTRIBUTION.md` but not built.
+**Status.** Both halves are implemented. The Rails app reads the cookies, saves
+a `signup_attributions` row for each new user, fires `Signup`, and shows the
+results on its superadmin pages. Only `Signup Started` isn't built.
+
+The privacy policy lists what the cookies hold and what's saved at signup. Update
+it when either changes.
