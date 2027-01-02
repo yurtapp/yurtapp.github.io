@@ -55,8 +55,8 @@ from `src/fonts/golos-text/`; it must be `@use`d by both `main.scss` and
 | Expense tracking | `/expense-tracking` | Full feature section |
 | Home inventory | `/home-inventory` | Full feature section |
 | Recurring bills | `/recurring-bills` | Full feature section |
-| Tasks and automated reminders | — | "Also Included" card |
-| Document storage (Plus plan only) | — | "Also Included" card |
+| Tasks and automated reminders (3 recurring reminders on the free plan, unlimited on Plus) | — | "Also Included" card |
+| Document storage (5 on the free plan, unlimited on Plus) | — | "Also Included" card |
 | Paint colors (5 on the free plan, unlimited on Plus) | — | "Also Included" card |
 | Collaborators | — | "Also Included" card |
 | Home Report (all spending, by category) | — | Full feature section (`#home-report`, not linked) |
@@ -92,7 +92,10 @@ The homepage metadata is the one place that enumerates shipped features — when
 feature ships or changes name, update `src/index.html`'s meta descriptions and
 the JSON-LD `featureList` together. Pricing-card feature lists in
 `src/pricing.html` are a separate, plan-scoped list and only change when a
-feature is actually gated by plan.
+feature is actually gated by plan. They must match the app's own pricing table
+(`components.pricing_table.features` in the Rails repo's `config/locales/en.yml`),
+free limits included. The first pricing FAQ, and its copy in the JSON-LD, repeat
+the free limits, so change them together.
 
 ## Legal pages
 
